@@ -10,6 +10,7 @@ const rl = createInterface({
 rl.prompt();
 
 rl.on("line", (line) => {
-  console.log(`You typed: ${line}`);
+  console.log(`${line}: command not found`);
   rl.prompt();
 });
+
