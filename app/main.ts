@@ -17,7 +17,7 @@ rl.on("line", (line) => {
     return;
   }
   if (line.startsWith("echo ")) {
-    console.log(`${line}`);
+    console.log(`$ ${line}`);
 
     rl.prompt();
     return;
