@@ -7,9 +7,9 @@ const rl = createInterface({
 });
 
 // TODO: Uncomment the code below to pass the first stage
+rl.prompt();
 
 while (rl) {
-  rl.prompt();
 
   rl.on("line", (line) => {
     console.log(`${line}: command not found`);
