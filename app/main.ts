@@ -12,6 +12,10 @@ const rl = createInterface({
 
 
 rl.on("line", (line) => {
+  if (line === "exit") {
+    rl.close();
+    return;
+  }
   console.log(`${line}: command not found`);
   rl.prompt();
 });
