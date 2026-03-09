@@ -13,6 +13,7 @@ const rl = createInterface({
 
 rl.on("line", (line) => {
   console.log(`${line}: command not found`);
+  rl.prompt();
 });
 
 rl.prompt();
