@@ -16,14 +16,14 @@ rl.on("line", (line) => {
     rl.close();
     return;
   }
-
-
-  if (line.startsWith("echo ")) {
+  else if (line.startsWith("echo ")) {
     console.log(`${line.slice(5)}`);
     rl.prompt();
     return;
   }
-  console.log(`${line}: command not found`);
+  else {
+    console.log(`${line}: command not found`);
+  }
   rl.prompt();
 });
 
