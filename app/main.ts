@@ -8,3 +8,8 @@ const rl = createInterface({
 
 // TODO: Uncomment the code below to pass the first stage
 rl.prompt();
+
+rl.on("line", (line) => {
+  console.log(`You typed: ${line}`);
+  rl.prompt();
+});
