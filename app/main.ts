@@ -3,16 +3,17 @@ import { createInterface } from "readline";
 const rl = createInterface({
   input: process.stdin,
   output: process.stdout,
-  prompt: "$ ",
+  prompt: "$",
 });
 
-// TODO: Uncomment the code below to pass the first stage
+
+
+
+
+
+rl.on("line", (line) => {
+  console.log(`${line}: command not found`);
+});
+
 rl.prompt();
 
-while (rl) {
-
-  rl.on("line", (line) => {
-    console.log(`${line}: command not found`);
-  });
-
-}
