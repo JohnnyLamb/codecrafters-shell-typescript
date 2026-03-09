@@ -16,9 +16,10 @@ rl.on("line", (line) => {
     rl.close();
     return;
   }
-  if (line.startsWith("echo ")) {
-    console.log(`$ ${line}`);
 
+
+  if (line.startsWith("echo ")) {
+    console.log(`${line.slice(5)}`);
     rl.prompt();
     return;
   }
