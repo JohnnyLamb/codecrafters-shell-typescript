@@ -16,6 +16,12 @@ rl.on("line", (line) => {
     rl.close();
     return;
   }
+  if (line.startsWith("echo ")) {
+    console.log(`echo${line}`);
+
+    rl.prompt();
+    return;
+  }
   console.log(`${line}: command not found`);
   rl.prompt();
 });
