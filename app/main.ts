@@ -16,8 +16,6 @@ rl.on("line", (command: string) => {
   }
   else if (command.startsWith("echo ")) {
     console.log(`${command.slice(5)}`);
-    rl.prompt();
-    return;
   }
   else if (command.startsWith("type ")) {
     const cmd = command.slice(5);
@@ -31,15 +29,15 @@ rl.on("line", (command: string) => {
       
       for (const dir of paths) {
         const fullPath = path.join(dir, cmd);
-        if (fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
-          try {
+        try {
+          if (fs.statSync(fullPath).isFile()) {
             fs.accessSync(fullPath, fs.constants.X_OK);
             console.log(`${cmd} is ${fullPath}`);
             found = true;
             break;
-          } catch (e) {
-            // Ignore if not executable
           }
+        } catch (e) {
+          // Ignore if not file or not executable
         }
       }
       
