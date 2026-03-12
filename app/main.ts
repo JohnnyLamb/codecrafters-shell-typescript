@@ -7,10 +7,6 @@ const rl = createInterface({
 });
 
 
-
-
-
-
 rl.on("line", (line) => {
   if (line === "exit") {
     rl.close();
@@ -21,11 +17,23 @@ rl.on("line", (line) => {
     rl.prompt();
     return;
   }
+  else if (line.startsWith("type")) {
+    line.split(' ')
+    if (line.split(' ')[1] === "echo" || line.split(' ')[1] === "exit") {
+      console.log(`${line.split(' ')[1]} is a shell builtin`);
+    }
+    else {
+      console.log(`${line.split(' ')[1]}: not found`);
+    }
+
+    console.log(`${line}: command not found`);
+  }
   else {
     console.log(`${line}: command not found`);
   }
   rl.prompt();
 });
+
 
 rl.prompt();
 
