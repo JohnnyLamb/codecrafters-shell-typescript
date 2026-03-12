@@ -35,5 +35,4 @@ rl.on("line", (line) => {
 });
 
 
-rl.prompt();
 
