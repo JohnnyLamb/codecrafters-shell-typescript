@@ -26,7 +26,6 @@ rl.on("line", (line) => {
       console.log(`${line.split(' ')[1]}: not found`);
     }
 
-    console.log(`${line}: command not found`);
   }
   else {
     console.log(`${line}: command not found`);
