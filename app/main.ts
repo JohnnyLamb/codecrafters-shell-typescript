@@ -19,7 +19,7 @@ rl.on("line", (line) => {
   }
   else if (line.startsWith("type")) {
     line.split(' ')
-    if (line.split(' ')[1] === "echo" || line.split(' ')[1] === "exit") {
+    if (line.split(' ')[1] === "type" || line.split(' ')[1] === "echo" || line.split(' ')[1] === "exit") {
       console.log(`${line.split(' ')[1]} is a shell builtin`);
     }
     else {
