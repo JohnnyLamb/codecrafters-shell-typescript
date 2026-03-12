@@ -1,4 +1,6 @@
 import { createInterface } from "readline";
+import * as fs from "fs";
+import * as path from "path";
 
 const rl = createInterface({
   input: process.stdin,
@@ -7,28 +9,47 @@ const rl = createInterface({
 });
 
 rl.prompt();
-rl.on("line", (line) => {
-  if (line === "exit") {
+rl.on("line", (command: string) => {
+  if (command === "exit") {
     rl.close();
     return;
   }
-  else if (line.startsWith("echo ")) {
-    console.log(`${line.slice(5)}`);
+  else if (command.startsWith("echo ")) {
+    console.log(`${command.slice(5)}`);
     rl.prompt();
     return;
   }
-  else if (line.startsWith("type")) {
-    line.split(' ')
-    if (line.split(' ')[1] === "type" || line.split(' ')[1] === "echo" || line.split(' ')[1] === "exit") {
-      console.log(`${line.split(' ')[1]} is a shell builtin`);
+  else if (command.startsWith("type ")) {
+    const cmd = command.slice(5);
+    const builtins = ["type", "echo", "exit"];
+    
+    if (builtins.includes(cmd)) {
+      console.log(`${cmd} is a shell builtin`);
+    } else {
+      const paths = process.env.PATH ? process.env.PATH.split(path.delimiter) : [];
+      let found = false;
+      
+      for (const dir of paths) {
+        const fullPath = path.join(dir, cmd);
+        if (fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
+          try {
+            fs.accessSync(fullPath, fs.constants.X_OK);
+            console.log(`${cmd} is ${fullPath}`);
+            found = true;
+            break;
+          } catch (e) {
+            // Ignore if not executable
+          }
+        }
+      }
+      
+      if (!found) {
+        console.log(`${cmd}: not found`);
+      }
     }
-    else {
-      console.log(`${line.split(' ')[1]}: not found`);
-    }
-
   }
   else {
-    console.log(`${line}: command not found`);
+    console.log(`${command}: command not found`);
   }
   rl.prompt();
 });
